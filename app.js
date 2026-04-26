@@ -1,7 +1,7 @@
-const STORAGE_KEY = 'kanban-cards-john';
+const STORAGE_KEY = 'kanban-cards-john-v2';
 
-const columns = ['todo', 'in-progress', 'done'];
-const columnLabels = { todo: 'To Do', 'in-progress': 'In Progress', done: 'Done' };
+const columns = ['todo', 'in-progress', 'done', 'testers'];
+const columnLabels = { todo: 'To Do', 'in-progress': 'In Progress', done: 'Done', testers: 'Testers' };
 
 let cards = load();
 let dragSrcId = null;
@@ -18,7 +18,10 @@ function save() {
 }
 
 function defaultCards() {
-  return [];
+  return [
+    { id: uid(), title: 'Jack Leahy', desc: 'Cinematographer / DP. Friend of immediac. Has dedicated kanban: https://immediacopenclaw.github.io/kanban/', column: 'testers' },
+    { id: uid(), title: 'Dave Thomas', desc: 'Chairman, CXC Global. Founder. Has dedicated kanban: https://immediacopenclaw.github.io/kanban-cxc/', column: 'testers' },
+  ];
 }
 
 function uid() {
