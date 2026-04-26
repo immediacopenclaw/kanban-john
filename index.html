@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Leahy MAP Kanban</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>John Leahy MAP Kanban</h1>
+    <button id="add-card-btn">+ Add Card</button>
+  </header>
+
+  <main class="board">
+    <section class="column" data-column="todo">
+      <h2>To Do <span class="count">0</span></h2>
+      <div class="cards" id="todo"></div>
+    </section>
+
+    <section class="column" data-column="in-progress">
+      <h2>In Progress <span class="count">0</span></h2>
+      <div class="cards" id="in-progress"></div>
+    </section>
+
+    <section class="column" data-column="done">
+      <h2>Done <span class="count">0</span></h2>
+      <div class="cards" id="done"></div>
+    </section>
+  </main>
+
+  <!-- Add Card Modal -->
+  <div class="modal-overlay" id="modal" hidden>
+    <div class="modal">
+      <h3>New Card</h3>
+      <label for="card-title">Title</label>
+      <input id="card-title" type="text" placeholder="What needs doing?" maxlength="80" />
+      <label for="card-desc">Description <span>(optional)</span></label>
+      <textarea id="card-desc" rows="3" placeholder="Add details…" maxlength="300"></textarea>
+      <label for="card-column">Column</label>
+      <select id="card-column">
+        <option value="todo">To Do</option>
+        <option value="in-progress">In Progress</option>
+        <option value="done">Done</option>
+      </select>
+      <div class="modal-actions">
+        <button id="cancel-btn" class="secondary">Cancel</button>
+        <button id="save-btn">Add Card</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

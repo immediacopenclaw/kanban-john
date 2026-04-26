@@ -1,0 +1,271 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --border: #2e3148;
+  --accent: #6c63ff;
+  --accent-hover: #574fd6;
+  --text: #e0e0f0;
+  --text-muted: #7a7a9a;
+  --todo: #3b82f6;
+  --progress: #f59e0b;
+  --done: #10b981;
+  --danger: #ef4444;
+  --radius: 10px;
+  --card-radius: 8px;
+  --shadow: 0 4px 20px rgba(0,0,0,.4);
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(15,17,23,.85);
+}
+
+header h1 { font-size: 1.4rem; letter-spacing: .5px; }
+
+#add-card-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: .55rem 1.1rem;
+  border-radius: var(--card-radius);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: background .2s, transform .1s;
+}
+#add-card-btn:hover { background: var(--accent-hover); }
+#add-card-btn:active { transform: scale(.97); }
+
+/* Board */
+.board {
+  display: flex;
+  gap: 1.25rem;
+  padding: 2rem;
+  flex: 1;
+  overflow-x: auto;
+  align-items: flex-start;
+}
+
+/* Column */
+.column {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 300px;
+  min-width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 120px);
+}
+
+.column h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 1rem 1rem .75rem;
+  border-bottom: 2px solid transparent;
+}
+
+[data-column="todo"] h2 { border-color: var(--todo); color: var(--todo); }
+[data-column="in-progress"] h2 { border-color: var(--progress); color: var(--progress); }
+[data-column="done"] h2 { border-color: var(--done); color: var(--done); }
+
+.count {
+  background: var(--border);
+  color: var(--text-muted);
+  font-size: .7rem;
+  padding: .15rem .5rem;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+/* Cards container */
+.cards {
+  padding: .75rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 80px;
+}
+
+.cards.drag-over { background: rgba(108,99,255,.06); border-radius: 6px; }
+
+/* Card */
+.card {
+  background: #22263a;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: .85rem 1rem;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow .2s, border-color .2s, transform .15s;
+  position: relative;
+}
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(108,99,255,.25);
+}
+.card.dragging {
+  opacity: .5;
+  cursor: grabbing;
+  transform: rotate(1.5deg);
+}
+
+.card-title {
+  font-size: .9rem;
+  font-weight: 600;
+  margin-bottom: .35rem;
+  line-height: 1.35;
+}
+
+.card-desc {
+  font-size: .78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.card-actions {
+  display: flex;
+  gap: .4rem;
+  margin-top: .65rem;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.card:hover .card-actions { opacity: 1; }
+
+.card-actions button {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: .2rem .5rem;
+  font-size: .72rem;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.card-actions .btn-delete:hover { color: var(--danger); border-color: var(--danger); }
+.card-actions .btn-move:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay[hidden] { display: none; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  width: 420px;
+  max-width: 92vw;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.modal h3 { font-size: 1.1rem; margin-bottom: .25rem; }
+
+.modal label {
+  font-size: .78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-top: .4rem;
+}
+.modal label span { text-transform: none; font-size: .75rem; }
+
+.modal input,
+.modal textarea,
+.modal select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  color: var(--text);
+  padding: .6rem .8rem;
+  font-size: .9rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color .2s;
+  width: 100%;
+}
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.modal select option { background: var(--surface); }
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .6rem;
+  margin-top: .5rem;
+}
+
+.modal-actions button {
+  padding: .55rem 1.2rem;
+  border-radius: var(--card-radius);
+  border: none;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+#save-btn { background: var(--accent); color: #fff; }
+#save-btn:hover { background: var(--accent-hover); }
+#cancel-btn { background: var(--border); color: var(--text); }
+#cancel-btn:hover { background: #3a3e5a; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: .82rem;
+  padding: 1.5rem .5rem;
+  pointer-events: none;
+}
+
+/* Scrollbar */
+.cards::-webkit-scrollbar { width: 4px; }
+.cards::-webkit-scrollbar-track { background: transparent; }
+.cards::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
